@@ -2,11 +2,15 @@
 
 A mobile-first auto-caption studio for Hindi, English and Hinglish videos. It is a Progressive Web App for Android Chrome. Everything runs in the browser: no paid APIs, no backend, and your videos stay on the device.
 
-> **Status: Milestone 1 of 9, the PWA shell.** The app installs on Android, works offline, has a dark mobile home screen, and reports device capabilities. Video import, transcription, templates and export arrive in later milestones. The app says so in its UI instead of showing fake buttons. See [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
+> **Status: Milestone 2 of 9.**
+> * **Milestone 1:** the app installs on Android and works offline.
+> * **Milestone 2:** you can pick a video from the gallery. It is checked, copied into the app's private storage, and saved as a project you can play, rename, delete, and relink if the video goes missing.
+>
+> Transcription, templates and export arrive in later milestones. The app says so in its UI instead of showing fake buttons. See [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
 
-| Home | Device |
-|---|---|
-| <img src="docs/screenshots/home.png" width="260"> | <img src="docs/screenshots/device.png" width="260"> |
+| Home | Editor | Projects | Device |
+|---|---|---|---|
+| <img src="docs/screenshots/home.png" width="190"> | <img src="docs/screenshots/editor.png" width="190"> | <img src="docs/screenshots/projects.png" width="190"> | <img src="docs/screenshots/device.png" width="190"> |
 
 ## Requirements
 
@@ -41,6 +45,13 @@ The e2e suite runs against the **production build**, in Chromium emulating a Pix
 * **Updates.** A changed `sw.js` shows "A new version is ready". The page reloads only after the user taps Reload, and old caches are deleted.
 * **Mobile layout.** Dark theme, no horizontal overflow at 412 px, nav targets at least 44 px, nothing hidden behind the bottom nav, and no console errors.
 * **Install button.** It calls the native prompt when Chrome offers one, and shows manual instructions when it does not.
+* **Video import** (real files in `tests/fixtures/`):
+  * the picker is `accept="video/*"` with no `capture`, so Android shows videos, not images or the camera
+  * WebM and H.264 MP4 import, are stored in OPFS, survive a reload, and actually play
+  * an image is rejected with a clear message
+  * import works offline
+  * rename and delete work, and delete also removes the stored file
+  * a missing video is detected and can be relinked
 
 ### On a real Android phone (required for the actual install prompt)
 
@@ -69,11 +80,12 @@ Headless browsers cannot show Chrome's install UI, so check this by hand once pe
 docs/            ARCHITECTURE.md (design + milestones), screenshots
 public/          icons/ (generated), _headers (static-host headers)
 scripts/         build-sw.mjs + sw.template.js (service worker), generate-icons.mjs, serve.mjs
-src/app/         routes: / , /projects/, /templates/, /settings/, manifest.ts
+src/app/         routes: / , /projects/, /editor/?id=…, /templates/, /settings/, manifest.ts
 src/components/  layout/ (bottom nav, header), pwa/ (SW manager, install, offline badge), home/
 src/lib/         device/capabilities.ts (capability probes + device tiering), pwa/install-store.ts
-src/features/    per-milestone product modules (empty until their milestone)
-tests/e2e/       Playwright specs
+src/features/    per-milestone product modules; projects/ = Dexie DB, OPFS video storage, import, relink
+src/components/projects/  picker + import sheet, project list, editor screen
+tests/e2e/       Playwright specs; tests/fixtures/ = small real test videos
 ```
 
 ## Notes

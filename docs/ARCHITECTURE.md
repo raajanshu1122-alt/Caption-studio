@@ -1,6 +1,6 @@
 # Caption Studio: technical architecture
 
-Status: **Milestone 1 (PWA shell) implemented.** Everything below "Planned" is design, not code.
+Status: **Milestones 1 (PWA shell) and 2 (video import and projects) implemented.** Everything below "Planned" is design, not code.
 Last updated: 2026-12-15.
 
 ## 1. Goals and constraints
@@ -203,8 +203,8 @@ caption-studio/
 
 | # | Milestone | Done when |
 |---|---|---|
-| 1 | **PWA shell** (this) | Installable, works offline after the first visit, dark mobile home screen, device capability report, tests green. |
-| 2 | Projects and video import | Pick a video from the gallery, store it in OPFS, project library with reopen/rename/delete, missing-video relink, storage quota UI. |
+| 1 | **PWA shell** (done) | Installable, works offline after the first visit, dark mobile home screen, device capability report, tests green. |
+| 2 | **Projects and video import** (done) | Pick a video from the gallery, store it in OPFS, project library with reopen/rename/delete, missing-video relink, storage quota UI. |
 | 3 | Local transcription | Whisper in a worker, word timestamps, Hindi/English/Hinglish, progress, cancel, real error states, measured on real clips. |
 | 4 | Transcript editor | Edit, split, and merge words; punctuation; timestamp nudging on a touch timeline; undo/redo. |
 | 5 | Caption renderer and first 10 templates | Live canvas preview over video. Attention, Word by Word, Focus, Ripple, Marker, Green Pop, Simple, Podcast, Afterglow, Spotlight. |
@@ -212,3 +212,19 @@ caption-studio/
 | 7 | Export | SRT/VTT; MP4 via WebCodecs at 720p/1080p in 9:16, 16:9 and 1:1, with progress, errors, and the FFmpeg.wasm fallback. |
 | 8 | Template library to 41, plus performance | Remaining 31 templates, profiling on a low-end Android device. |
 | 9 | Optional cloud transcription | Self-hosted WhisperX provider behind the provider interface. |
+
+## 12. Milestone 2 implementation notes
+
+* **Picker.** `<input type="file" accept="video/*">` with **no** `capture` attribute. On Android this opens the gallery / Photo Picker filtered to videos. `capture` would force the camera, and an `image/*` filter would show only photos. The e2e suite checks these attributes.
+* **Import pipeline** (`src/features/projects/repo.ts`):
+  1. Validate the type, size, and free storage.
+  2. Run a real decode check, because some Android phones can't play HEVC.
+  3. Ask for persistent storage.
+  4. Stream the bytes to OPFS in chunks, then verify the stored size.
+  5. Compute a SHA-256 fingerprint and capture a thumbnail.
+  6. Save the project in one Dexie transaction.
+
+  If a step fails, the stored video is deleted, so there are no half-saved projects.
+* **Fallback.** If OPFS writes are unavailable, the video is stored as a Blob in IndexedDB (`videoBlobs` table).
+* **Missing video.** A missing video is detected on open. The relink flow compares size and fingerprint, warns if the file differs, then re-stores it.
+* **Bug found by e2e and fixed.** The decode probe read `videoWidth` after resetting the `<video>` element, so every video was rejected as "no picture". Dimensions are now captured before cleanup.

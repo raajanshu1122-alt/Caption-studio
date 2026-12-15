@@ -29,8 +29,8 @@ test.describe("mobile home screen", () => {
     }
     await expect(nav.getByRole("link", { name: "Home" })).toHaveAttribute("aria-current", "page");
 
-    // The New project button is honestly disabled until Milestone 2.
-    await expect(page.getByRole("button", { name: "New project" })).toBeDisabled();
+    // New project is a real, enabled gallery picker (Milestone 2).
+    await expect(page.getByRole("button", { name: "New project" })).toBeEnabled();
 
     // Content must not be hidden behind the fixed nav: last section ends above it.
     await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));

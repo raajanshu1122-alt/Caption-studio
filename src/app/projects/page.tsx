@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
-import { PageHeader, ComingInMilestone } from "@/components/layout/PageHeader";
+import { PageHeader } from "@/components/layout/PageHeader";
+import { ProjectList } from "@/components/projects/ProjectList";
+import { NewProjectButton } from "@/components/projects/NewProjectButton";
 
 export const metadata: Metadata = { title: "Projects" };
 
@@ -8,13 +10,8 @@ export default function ProjectsPage() {
     <>
       <PageHeader title="Projects" subtitle="Saved on this phone only" />
       <main className="pb-nav flex flex-col gap-4 px-4 pt-2">
-        <ComingInMilestone milestone={2} title="Your project library">
-          <p>
-            Projects will be saved on this device: the video, transcript, word timings, template and
-            animation settings. You&apos;ll be able to reopen, rename and delete them, and relink a video
-            if the original file was moved.
-          </p>
-        </ComingInMilestone>
+        <NewProjectButton label="New project from gallery" />
+        <ProjectList />
       </main>
     </>
   );

@@ -3,11 +3,13 @@ import { PageHeader } from "@/components/layout/PageHeader";
 import { InstallCard } from "@/components/pwa/InstallCard";
 import { DeviceReadiness } from "@/components/home/DeviceReadiness";
 import { CaptionDemo } from "@/components/home/CaptionDemo";
+import { NewProjectButton } from "@/components/projects/NewProjectButton";
+import { ProjectList } from "@/components/projects/ProjectList";
 
 const ROADMAP: { label: string; status: "done" | "next" | "planned" }[] = [
   { label: "Installable app that works offline", status: "done" },
-  { label: "Import videos from your gallery and save projects", status: "next" },
-  { label: "On-device Hindi, English and Hinglish captions", status: "planned" },
+  { label: "Import videos from your gallery and save projects", status: "done" },
+  { label: "On-device Hindi, English and Hinglish captions", status: "next" },
   { label: "Word-by-word editing and timing", status: "planned" },
   { label: "41 caption templates and 20+ animations", status: "planned" },
   { label: "Export MP4 (720p/1080p), SRT and VTT", status: "planned" },
@@ -37,16 +39,22 @@ export default function Home() {
             </div>
             <CaptionDemo />
           </div>
-          <button
-            disabled
-            aria-describedby="new-project-note"
-            className="mt-5 min-h-12 w-full cursor-not-allowed rounded-xl bg-accent/40 text-base font-semibold text-white/70"
-          >
-            New project
-          </button>
-          <p id="new-project-note" className="mt-2 text-center text-xs text-muted">
-            Video import comes in the next update (Milestone 2).
-          </p>
+          <div className="mt-5">
+            <NewProjectButton />
+          </div>
+          <p className="mt-2 text-center text-xs text-muted">Pick any video from your gallery. It stays on this phone.</p>
+        </section>
+
+        <section aria-labelledby="recent-title">
+          <div className="mb-2 flex items-center justify-between">
+            <h2 id="recent-title" className="font-semibold">
+              Recent projects
+            </h2>
+            <Link href="/projects/" className="min-h-11 px-2 py-3 text-sm font-medium text-accent">
+              See all
+            </Link>
+          </div>
+          <ProjectList limit={3} />
         </section>
 
         <InstallCard />
