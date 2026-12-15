@@ -2,15 +2,17 @@
 
 A mobile-first auto-caption studio for Hindi, English and Hinglish videos. It is a Progressive Web App for Android Chrome. Everything runs in the browser: no paid APIs, no backend, and your videos stay on the device.
 
-> **Status: Milestone 2 of 9.**
+> **Status: Milestone 3 of 9.**
 > * **Milestone 1:** the app installs on Android and works offline.
 > * **Milestone 2:** you can pick a video from the gallery. It is checked, copied into the app's private storage, and saved as a project you can play, rename, delete, and relink if the video goes missing.
+> * **Milestone 3:** captions are generated **on the phone** with Whisper, for Hindi (Devanagari), Hinglish (Roman) or English, with a timestamp for every word. Tap a word to jump to it in the video. The transcript is saved with the project. The model is a one-time download of about 249 MB, then works offline.
+>   * Accuracy is limited. English is good, but Hindi and Hinglish need manual fixes. See measured results in [`docs/TRANSCRIPTION.md`](docs/TRANSCRIPTION.md).
 >
-> Transcription, templates and export arrive in later milestones. The app says so in its UI instead of showing fake buttons. See [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
+> Word editing, templates and export arrive in later milestones. The app says so in its UI instead of showing fake buttons. See [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
 
-| Home | Editor | Projects | Device |
-|---|---|---|---|
-| <img src="docs/screenshots/home.png" width="190"> | <img src="docs/screenshots/editor.png" width="190"> | <img src="docs/screenshots/projects.png" width="190"> | <img src="docs/screenshots/device.png" width="190"> |
+| Home | Captions setup | Captions (Hinglish) | Projects | Device |
+|---|---|---|---|---|
+| <img src="docs/screenshots/home.png" width="160"> | <img src="docs/screenshots/captions-setup.png" width="160"> | <img src="docs/screenshots/captions.png" width="160"> | <img src="docs/screenshots/projects.png" width="160"> | <img src="docs/screenshots/device.png" width="160"> |
 
 ## Requirements
 
@@ -52,6 +54,14 @@ The e2e suite runs against the **production build**, in Chromium emulating a Pix
   * import works offline
   * rename and delete work, and delete also removes the stored file
   * a missing video is detected and can be relinked
+* **Transcription** (`tests/e2e/transcription.spec.ts`):
+  * a failed model download shows a real error, and no transcript is saved
+  * a silent video is reported as "no speech" without downloading the model
+  * with the real model (set `CS_MODEL_DIR`, see [`docs/TRANSCRIPTION.md`](docs/TRANSCRIPTION.md)), on real Hindi speech from FLEURS:
+    * both sentences are found, with words in order at the right times
+    * Devanagari and Hinglish (Roman) output are correct
+    * tapping a word seeks the video
+    * the transcript survives a reload
 
 ### On a real Android phone (required for the actual install prompt)
 
@@ -77,14 +87,18 @@ Headless browsers cannot show Chrome's install UI, so check this by hand once pe
 ## Project structure
 
 ```
-docs/            ARCHITECTURE.md (design + milestones), screenshots
+docs/            ARCHITECTURE.md (design + milestones), TRANSCRIPTION.md (engine + measured accuracy), screenshots
 public/          icons/ (generated), _headers (static-host headers)
-scripts/         build-sw.mjs + sw.template.js (service worker), generate-icons.mjs, serve.mjs
+scripts/         build-sw.mjs + sw.template.js (service worker), generate-icons.mjs, serve.mjs,
+                 copy-ort.mjs (self-hosts the ONNX Runtime WASM files in public/ort at build time)
 src/app/         routes: / , /projects/, /editor/?id=…, /templates/, /settings/, manifest.ts
 src/components/  layout/ (bottom nav, header), pwa/ (SW manager, install, offline badge), home/
 src/lib/         device/capabilities.ts (capability probes + device tiering), pwa/install-store.ts
 src/features/    per-milestone product modules; projects/ = Dexie DB, OPFS video storage, import, relink
-src/components/projects/  picker + import sheet, project list, editor screen
+                 transcription/ = audio extraction, resampler, windows, Whisper worker, quality guard,
+                 Hinglish transliteration, word timing (see docs/TRANSCRIPTION.md)
+src/components/projects/       picker + import sheet, project list, editor screen
+src/components/transcription/  captions panel (language, progress, transcript)
 tests/e2e/       Playwright specs; tests/fixtures/ = small real test videos
 ```
 

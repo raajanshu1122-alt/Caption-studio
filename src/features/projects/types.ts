@@ -14,6 +14,8 @@ export interface VideoRef {
   height: number;
 }
 
+import type { Transcript } from "../transcription/types";
+
 export interface Project {
   id: string;
   name: string;
@@ -21,6 +23,7 @@ export interface Project {
   updatedAt: number;
   schemaVersion: 1;
   video: VideoRef;
+  transcript?: Transcript;
 }
 
 export type ImportStage = "checking" | "copying" | "thumbnail" | "saving";

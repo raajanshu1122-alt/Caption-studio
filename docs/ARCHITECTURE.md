@@ -1,6 +1,6 @@
 # Caption Studio: technical architecture
 
-Status: **Milestones 1 (PWA shell) and 2 (video import and projects) implemented.** Everything below "Planned" is design, not code.
+Status: **Milestones 1 (PWA shell), 2 (video import and projects) and 3 (on-device transcription) implemented.** Everything below "Planned" is design, not code.
 Last updated: 2026-12-15.
 
 ## 1. Goals and constraints
@@ -111,21 +111,28 @@ interface Word {
 
 Dexie tables: `projects` (metadata and transcript), `thumbnails` (small JPEG blobs), `settings`. Video bytes live in OPFS under `videos/<projectId>`.
 
-## 5. Transcription design (Milestone 3)
+## 5. Transcription (Milestone 3, implemented)
 
-1. **Audio extraction.** Decode the file's audio with `AudioContext.decodeAudioData` (Chrome decodes AAC in MP4), then downmix and resample to 16 kHz mono with `OfflineAudioContext`. Long videos are decoded in chunks to cap memory.
-2. **Worker inference.** Transformers.js `automatic-speech-recognition` with `chunk_length_s: 30`, `stride_length_s: 5`, and `return_timestamps: 'word'`. Progress is posted to the UI. Models are cached in Cache Storage after the first download.
-3. **Model by device tier:**
-   * low (≤ 3 GB RAM or no WebGPU): `whisper-tiny` / `whisper-base`, quantised q8
-   * high (WebGPU, ≥ 6 GB RAM): `whisper-small`, q4/fp16
-4. **Languages:**
-   * Hindi: `language: 'hi'` gives Devanagari output.
-   * English: `language: 'en'`.
-   * Hinglish (code-mixed): run with `language: 'hi'`, then offer a Devanagari → Latin transliteration pass so users get romanised Hinglish, the most common caption style on Indian short-form video. English words that Whisper writes in Devanagari are a known weakness and will be measured.
-5. **Honesty rules.** Empty output, a model download failure, out-of-memory, or a worker crash shows a clear error. It never shows an empty "success" state. The UI shows a quality warning for small models on Hindi.
-6. **Validation.** Real Hindi, English, and Hinglish clips (recorded for the test set) with reference transcripts. Report word error rate and the word-boundary timing error per model.
+Details and measured accuracy are in [`TRANSCRIPTION.md`](TRANSCRIPTION.md). In short:
 
-**Known risk:** small Whisper models are noticeably weaker on Hindi and code-mixed speech than on English. That is why manual word editing is a core feature, not an afterthought, and why the optional cloud module exists.
+1. **Audio.** mediabunny demuxes and WebCodecs decodes the audio a chunk at a time on the main thread. A streaming windowed-sinc resampler produces 16 kHz mono. If WebCodecs cannot decode the codec, it falls back to `decodeAudioData`.
+2. **Worker.** `whisper.worker.ts` runs Transformers.js with `onnx-community/whisper-*_timestamped` (q8) on ONNX Runtime WASM, multi-threaded when cross-origin isolated. Self-hosted runtime files live in `/ort/` and are copied by `scripts/copy-ort.mjs`. Models are cached in Cache Storage after the first download.
+   * Audio is cut into ≤ 29 s windows at quiet points. Each window is decoded with `return_timestamps: "word"`.
+   * Each window has a hallucination guard: character loops, a token cap and the gzip ratio trigger a temperature fallback.
+3. **Models.**
+   * `whisper-small` (≈ 249 MB) is the only model that handles Hindi, so it is used for Hindi and Hinglish.
+   * `whisper-base` (≈ 77 MB) is offered as a fast option for English only.
+   * tiny and base output Urdu script or English on Hindi speech, as measured.
+4. **Languages.**
+   * Hindi: Devanagari.
+   * Hinglish: decoded as Hindi, then transliterated to casual Roman.
+   * Forcing `english` or auto-detect on Hinglish *translates* the speech, so neither is used.
+   * Every word keeps its Devanagari source, so the script can be switched without transcribing again.
+5. **Storage.** The transcript (segments → words with start/end seconds) is saved on the `Project` record in Dexie.
+6. **Honesty rules.** A download failure, out-of-memory, worker crash, cancel or no speech each shows a specific error and saves nothing. E2E tests cover the failure paths, and real Hindi speech when the model is available locally.
+7. **WebGPU is deferred.** The WebGPU build of ONNX Runtime has a 25.6 MiB wasm, which is over the 25 MiB per-file limit of free static hosts. `next.config.ts` aliases `onnxruntime-web/webgpu` to the WASM build.
+
+**Known limitation:** accuracy on Hindi and especially Hinglish is far below English. Word editing (Milestone 4) is essential, and the optional cloud module exists for this reason.
 
 ## 6. Caption, template and animation engines (Milestones 5–6)
 
@@ -205,7 +212,7 @@ caption-studio/
 |---|---|---|
 | 1 | **PWA shell** (done) | Installable, works offline after the first visit, dark mobile home screen, device capability report, tests green. |
 | 2 | **Projects and video import** (done) | Pick a video from the gallery, store it in OPFS, project library with reopen/rename/delete, missing-video relink, storage quota UI. |
-| 3 | Local transcription | Whisper in a worker, word timestamps, Hindi/English/Hinglish, progress, cancel, real error states, measured on real clips. |
+| 3 | **Local transcription** (done) | Whisper in a worker, word timestamps, Hindi/English/Hinglish, progress, cancel, real error states, measured on real clips. |
 | 4 | Transcript editor | Edit, split, and merge words; punctuation; timestamp nudging on a touch timeline; undo/redo. |
 | 5 | Caption renderer and first 10 templates | Live canvas preview over video. Attention, Word by Word, Focus, Ripple, Marker, Green Pop, Simple, Podcast, Afterglow, Spotlight. |
 | 6 | Animation engine | 20+ animations synchronised to word timestamps. Style panel (font, colours, outline, shadow, position). |

@@ -15,6 +15,13 @@ const nextConfig: NextConfig = {
   images: { unoptimized: true },
   reactStrictMode: true,
   turbopack: {
+    // Transformers.js imports the WebGPU build of ONNX Runtime, whose
+    // asyncify .wasm is 25.6 MiB, over Cloudflare Pages' 25 MiB per-file limit.
+    // We run Whisper on the plain WASM backend (self-hosted in /ort by
+    // scripts/copy-ort.mjs), so bundle the WASM-only build instead.
+    resolveAlias: {
+      "onnxruntime-web/webgpu": "onnxruntime-web/wasm",
+    },
     rules: {
       "*.css": {
         loaders: ["@tailwindcss/turbopack"],

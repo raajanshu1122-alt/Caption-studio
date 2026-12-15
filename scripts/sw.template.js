@@ -83,11 +83,26 @@ async function handleAsset(request) {
   return cached || (await network) || Response.error();
 }
 
+/**
+ * A worker's `location` is the URL of the response that served its script. A cached
+ * response keeps the URL it was cached under (without the query string), but
+ * Turbopack's worker bootstrap reads its config from `?params=…`. A freshly
+ * constructed Response has no URL, so the browser uses the request URL, query
+ * included, and the worker still loads from the cache when offline.
+ */
+async function handleWorkerScript(request) {
+  const res = await handleAsset(request);
+  if (res.type === "error") return res;
+  return new Response(res.body, { status: res.status, statusText: res.statusText, headers: res.headers });
+}
+
 self.addEventListener("fetch", (event) => {
   const { request } = event;
   if (!shouldHandle(request)) return;
   if (request.mode === "navigate") {
     event.respondWith(handleNavigation(request));
+  } else if (request.destination === "worker" || request.destination === "sharedworker") {
+    event.respondWith(handleWorkerScript(request));
   } else {
     event.respondWith(handleAsset(request));
   }

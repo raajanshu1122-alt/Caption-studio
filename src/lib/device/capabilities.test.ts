@@ -29,24 +29,24 @@ describe("assessDevice", () => {
     const a = assessDevice(caps());
     expect(a.tier).toBe("mid");
     expect(a.maxExportHeight).toBe(1080);
-    expect(a.recommendedModel).toBe("whisper-base");
+    expect(a.hindiTranscription).toBe("ok");
     expect(a.inferenceBackend).toBe("wasm");
     expect(a.warnings).toEqual([]);
   });
 
-  it("limits low-memory devices to 720p and the tiny model", () => {
+  it("limits low-memory devices to 720p and flags Hindi transcription as risky", () => {
     const a = assessDevice(caps({ deviceMemoryGB: 2 }));
     expect(a.tier).toBe("low");
     expect(a.maxExportHeight).toBe(720);
-    expect(a.recommendedModel).toBe("whisper-tiny");
+    expect(a.hindiTranscription).toBe("risky");
     expect(a.warnings.join(" ")).toMatch(/1080p export is disabled/);
   });
 
   it("uses the high tier only with WebGPU and plenty of memory", () => {
     expect(assessDevice(caps({ webgpu: true, deviceMemoryGB: 8 })).tier).toBe("high");
     expect(assessDevice(caps({ webgpu: true, deviceMemoryGB: 4 })).tier).toBe("mid");
-    expect(assessDevice(caps({ webgpu: false, deviceMemoryGB: 8 })).tier).toBe("mid");
-    expect(assessDevice(caps({ webgpu: true, deviceMemoryGB: 8 })).inferenceBackend).toBe("webgpu");
+    // WebGPU is not used for transcription yet (the WebGPU runtime is too large to self-host for free).
+    expect(assessDevice(caps({ webgpu: true, deviceMemoryGB: 8 })).inferenceBackend).toBe("wasm");
   });
 
   it("falls back to 720p when 1080p encode is unsupported", () => {
@@ -87,5 +87,12 @@ describe("formatBytes", () => {
     expect(formatBytes(25 * 1024 * 1024)).toBe("25 MB");
     expect(formatBytes(3.25 * GB)).toBe("3.3 GB");
     expect(formatBytes(-1)).toBe("unknown");
+  });
+});
+
+describe("hindiTranscription", () => {
+  it("is slow without threads and unavailable without WebAssembly", () => {
+    expect(assessDevice(caps({ crossOriginIsolated: false })).hindiTranscription).toBe("slow");
+    expect(assessDevice(caps({ wasm: false })).hindiTranscription).toBe("unavailable");
   });
 });

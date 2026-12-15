@@ -34,9 +34,14 @@ export interface DeviceAssessment {
   tier: DeviceTier;
   /** Highest MP4 export height WebCodecs can do here; null = needs FFmpeg.wasm fallback. */
   maxExportHeight: 720 | 1080 | null;
-  /** Whisper checkpoint recommended for on-device transcription. */
-  recommendedModel: "whisper-tiny" | "whisper-base" | "whisper-small";
-  inferenceBackend: "webgpu" | "wasm";
+  /**
+   * How Hindi/Hinglish transcription (whisper-small, the only model that handles Hindi;
+   * see docs/TRANSCRIPTION.md) is expected to run here: "ok", "slow" (no threads/SIMD),
+   * or "risky" (2 GB RAM or less: it may run out of memory).
+   */
+  hindiTranscription: "ok" | "slow" | "risky" | "unavailable";
+  /** Transcription runs on WebAssembly; the WebGPU build of ONNX Runtime exceeds free hosting's file-size limit. */
+  inferenceBackend: "wasm";
   warnings: string[];
 }
 
@@ -69,8 +74,13 @@ export function assessDevice(c: DeviceCapabilities): DeviceAssessment {
     warnings.push("1080p export is disabled to protect this device's limited memory.");
   }
 
-  const recommendedModel =
-    tier === "high" ? "whisper-small" : tier === "mid" ? "whisper-base" : "whisper-tiny";
+  const hindiTranscription: DeviceAssessment["hindiTranscription"] = !c.wasm
+    ? "unavailable"
+    : mem !== null && mem <= 2
+      ? "risky"
+      : !c.wasmSimd || !c.crossOriginIsolated
+        ? "slow"
+        : "ok";
 
   if (!c.wasm) warnings.push("WebAssembly is unavailable, so on-device transcription cannot run.");
   else if (!c.wasmSimd) warnings.push("WebAssembly SIMD is unavailable, so transcription will be slow.");
@@ -87,8 +97,8 @@ export function assessDevice(c: DeviceCapabilities): DeviceAssessment {
   return {
     tier,
     maxExportHeight,
-    recommendedModel,
-    inferenceBackend: c.webgpu ? "webgpu" : "wasm",
+    hindiTranscription,
+    inferenceBackend: "wasm",
     warnings,
   };
 }

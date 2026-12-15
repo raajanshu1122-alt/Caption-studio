@@ -25,8 +25,14 @@ function rows(c: DeviceCapabilities, a: DeviceAssessment): Row[] {
     },
     { label: "H.264 encode 720p", ...yes(c.h264Encode720) },
     { label: "H.264 encode 1080p", ...yes(c.h264Encode1080) },
-    { label: "AI backend", value: a.inferenceBackend === "webgpu" ? "WebGPU" : "WebAssembly (CPU)", ok: true },
-    { label: "Suggested speech model", value: a.recommendedModel, ok: true },
+    { label: "AI backend", value: "WebAssembly (CPU)", ok: c.wasm },
+    {
+      label: "Hindi captions",
+      value: { ok: "Supported", slow: "Supported, slow", risky: "May run out of memory", unavailable: "Not supported" }[
+        a.hindiTranscription
+      ],
+      ok: a.hindiTranscription === "ok" ? true : a.hindiTranscription === "unavailable" ? false : null,
+    },
     { label: "WASM SIMD", ...yes(c.wasmSimd) },
     { label: "Multi-threading", ...yes(c.crossOriginIsolated, "Available", "Single-threaded") },
     {

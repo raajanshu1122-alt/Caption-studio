@@ -172,3 +172,8 @@ export async function relinkVideo(
   });
   return updated;
 }
+
+export async function saveTranscript(id: string, transcript: Project["transcript"]): Promise<void> {
+  const n = await getDB().projects.update(id, { transcript, updatedAt: Date.now() });
+  if (n === 0) throw new Error("Project not found.");
+}

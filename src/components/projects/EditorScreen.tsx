@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { useLiveQuery } from "dexie-react-hooks";
 import { getDB } from "@/features/projects/db";
@@ -9,7 +9,7 @@ import { checkRelink, getProjectVideo, relinkVideo } from "@/features/projects/r
 import { formatDuration, ImportError } from "@/features/projects/validate";
 import { formatBytes } from "@/lib/device/capabilities";
 import type { ImportProgress, Project } from "@/features/projects/types";
-import { ComingInMilestone } from "@/components/layout/PageHeader";
+import { CaptionsPanel } from "@/components/transcription/CaptionsPanel";
 import { ImportSheet, useVideoPicker } from "./useVideoImport";
 import { useObjectUrl } from "./useObjectUrl";
 
@@ -77,6 +77,7 @@ function Editor({ id }: { id: string }) {
   const [video, setVideo] = useState<VideoState>({ kind: "loading" });
   const [reloadKey, setReloadKey] = useState(0);
   const [playError, setPlayError] = useState<string | null>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
   const storageKey = project ? `${project.video.storage}:${project.video.fingerprint}:${reloadKey}` : null;
 
   useEffect(() => {
@@ -123,6 +124,7 @@ function Editor({ id }: { id: string }) {
             <div style={{ aspectRatio: aspect }} className="max-h-[62dvh] w-full max-w-full">
               {src && (
                 <video
+                  ref={videoRef}
                   data-testid="editor-video"
                   key={src}
                   src={src}
@@ -162,10 +164,7 @@ function Editor({ id }: { id: string }) {
           ))}
         </dl>
 
-        <ComingInMilestone milestone={3} title="Auto captions">
-          Your video is saved on this phone. Next comes on-device Hindi, English and Hinglish transcription with
-          word-level timing.
-        </ComingInMilestone>
+        {video.kind === "ready" && <CaptionsPanel project={project} video={video.blob} videoRef={videoRef} />}
       </main>
     </>
   );
