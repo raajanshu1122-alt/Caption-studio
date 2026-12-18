@@ -130,7 +130,7 @@ async function renderAt(t){
   let zi=1;
   const fx=540,fy=600;
   const introTx=fx-fx*zi, introTy=fy-fy*zi;
-  const S2=1.25, sTx=-(1080*S2-1080)/2, sTy=SEAM+470-0.3*1924*S2;
+  const S2=1.15, sTx=-(1080*S2-1080)/2, sTy=SEAM+330-0.3*1924*S2;
   const sc=lerp(zi,S2,sp), tx=lerp(introTx,sTx,sp), ty=lerp(introTy,sTy,sp);
   $('spk').style.transform=`translate(${tx}px,${ty}px) scale(${sc})`;
 
