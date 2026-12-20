@@ -58,11 +58,11 @@ em{font-family:Play;font-style:italic;font-weight:500;color:var(--mint);letter-s
 #fb:after{content:"";position:absolute;left:0;right:0;bottom:0;height:700px;background:linear-gradient(transparent,rgba(11,29,23,.55))}
 #fbchip{position:absolute;top:120px;left:50%;opacity:0}
 #hook .l1,#hook .l2{white-space:nowrap}
-#lt{position:absolute;left:60px;top:1150px;display:flex;align-items:center;gap:22px;padding:22px 34px 22px 22px;border-radius:28px;background:rgba(11,29,23,.92);border:2px solid rgba(127,224,199,.35);box-shadow:0 20px 40px rgba(0,0,0,.35);opacity:0}
+#lt{position:absolute;left:60px;top:170px;display:flex;align-items:center;gap:22px;padding:22px 34px 22px 22px;border-radius:28px;background:rgba(11,29,23,.92);border:2px solid rgba(127,224,199,.35);box-shadow:0 20px 40px rgba(0,0,0,.35);opacity:0}
 #lt .badge{width:84px;height:84px;border-radius:22px;background:var(--green);color:var(--ink);font-family:Cool;font-size:50px;display:flex;align-items:center;justify-content:center}
 #lt .nm{font-size:46px;color:#fff;line-height:1.05}
 #lt .cl{font-family:Play;font-style:italic;font-size:34px;color:var(--mint);margin-top:6px}
-#cta{position:absolute;left:50%;top:1110px;width:900px;margin-left:-450px;padding:30px 36px;border-radius:32px;background:rgba(11,29,23,.94);border:2px solid rgba(127,224,199,.4);box-shadow:0 0 50px rgba(28,168,138,.35),0 24px 50px rgba(0,0,0,.4);opacity:0;text-align:center}
+#cta{position:absolute;left:50%;top:130px;width:900px;margin-left:-450px;padding:30px 36px;border-radius:32px;background:rgba(11,29,23,.94);border:2px solid rgba(127,224,199,.4);box-shadow:0 0 50px rgba(28,168,138,.35),0 24px 50px rgba(0,0,0,.4);opacity:0;text-align:center}
 #cta .t{font-size:52px;color:#fff}
 #cta .s{font-family:Play;font-style:italic;font-size:38px;color:var(--mint);margin-top:6px}
 #cta .b{display:inline-flex;align-items:center;gap:14px;margin-top:22px;padding:16px 36px;border-radius:50px;background:var(--green);color:var(--ink);font-size:36px}
@@ -209,7 +209,7 @@ async function renderAt(t){
     const k=back((t-c.s)/.18);pill.style.transform=`scale(${.9+.1*k})`;
     if(M.m==='split'||(sp>0.5)){pill.className='split';cap.style.top=(SEAM-48+py)+'px'}
     else if(M.m==='fb'){pill.className='split';cap.style.top='1380px'}
-    else {pill.className='intro';cap.style.top='1530px'}
+    else {pill.className='intro';cap.style.top='1230px'}
   }
   await Promise.all(waits.filter(Boolean));
 }
