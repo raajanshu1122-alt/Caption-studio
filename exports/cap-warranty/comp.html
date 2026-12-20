@@ -94,12 +94,12 @@ const $=id=>document.getElementById(id);
 /* modes: raw (full speaker), split, fb (full-screen b-roll) */
 const MODES=[
  {t0:0,t1:5.1,m:'raw'},
- {t0:5.1,t1:8.28,m:'fb',v:'b49',st:5.1,off:0.6,rate:1},
+ {t0:5.1,t1:8.28,m:'fb',v:'b66',st:5.1,off:0.2,rate:1},
  {t0:8.28,t1:10.32,m:'raw'},
  {t0:10.32,t1:25.1,m:'split'},
  {t0:25.1,t1:30.0,m:'raw'},
  {t0:30.0,t1:42.2,m:'split'},
- {t0:42.2,t1:48.2,m:'fb',v:'b48',st:42.2,off:0,rate:1.15,chip:'No gutkha / tambaku',ic:'no',ix:'✕',ct:45.66},
+ {t0:42.2,t1:48.2,m:'fb',v:'b67',st:42.2,off:0,rate:1.3,chip:'No gutkha / tambaku',ic:'no',ix:'✕',ct:45.66},
  {t0:48.2,t1:END+1,m:'split'},
 ];
 const W=`0.00 Humne|0.28 daanton|0.50 ki|0.64 *RCT|1.20 karwa|1.50 li,|1.76 is|1.82 par|1.90 *cap|2.12 bhi|2.32 lagwa|2.62 liya.|3.40 Lekin|3.58 kuch|3.76 dino|3.92 ke|4.10 baad|4.32 patient|4.62 kabhi|4.90 kabhi|5.10 *complain|5.38 karte|5.70 hain|5.90 ki|5.98 ma'am,|6.24 daant|6.62 mein|6.86 *zirconia|7.34 *cap|7.58 lagwaya|8.04 tha,|8.28 us|8.34 par|8.46 *warranty|8.78 thi|9.02 *10|9.24 saal|9.48 se|9.54 *15|9.72 saal|10.08 ki.|10.32 Par|10.36 woh|10.52 daant|10.80 *toot|10.98 gaya|11.20 ya|11.48 *kharab|11.76 ho|11.88 gaya,|12.14 toh|12.22 aapko|12.72 yeh|12.96 cheez|13.10 samajhni|13.44 padegi|13.86 ki|14.08 *warranty|14.48 daanton|15.00 par|15.24 *nahi,|15.50 daant|15.88 ke|16.00 upar|16.30 lagi|16.50 hui|16.72 *cap|16.96 par|17.10 deti|17.40 hai.|17.80 Agar|17.98 *zirconia|18.76 *toot|18.98 gaya|19.22 ya|19.56 phir|19.64 humara|19.96 jo|20.06 *PFM|20.56 lagaya|21.06 hai,|21.20 uska|21.38 *ceramic|21.72 *chip|21.96 *off|22.14 ho|22.30 gaya,|22.60 toh|22.64 us|22.80 par|22.94 hum|23.10 *warranty|23.42 dete|23.74 hain,|23.94 aur|24.02 usko|24.16 *change|24.36 kar|24.58 sakte|24.88 hain.|25.10 Par|25.24 kya|25.46 hota|25.80 hai|25.92 ki|26.06 cap|26.30 lagane|26.64 ke|26.78 baad,|27.02 humein|27.20 jaise|27.44 daanton|27.72 ko|27.96 *maintain|28.28 karna|28.70 padta|28.98 hai,|30.00 jaise|30.12 aas-paas|30.48 *khana|30.68 *fansa,|30.92 toh|31.12 humein|31.38 *clean|31.62 karna|31.90 padta|32.10 hai.|32.26 Same|32.50 cheez|32.74 aapke|33.04 *cap|33.28 ke|33.48 saath|33.74 bhi|33.86 lagu|34.28 hota|34.58 hai.|34.84 Agar|35.02 *cap|35.22 ke|35.40 dono|35.72 taraf|35.98 *khana|36.26 *fans|36.52 raha|36.80 hai,|37.32 toh|37.40 use|37.46 aap|37.64 *clean|37.86 kijiye.|38.26 Agar|38.40 nahi|38.58 clean|38.80 kar|39.00 pa|39.16 rahe,|39.38 toh|39.44 ek|39.50 baar|39.58 *dentist|39.86 ko|40.08 *consult|40.40 kijiye|40.72 ki|40.90 use|41.00 kaise|41.26 clean|41.50 karna|41.86 hai.|42.20 Aur|42.26 saath|42.45 hi|42.62 na|42.84 toh|42.98 aap|43.16 *zirconia|43.70 ya|44.06 *cap|44.76 lage|45.00 hue|45.24 daant|45.46 se|45.66 *gutkha|46.20 khana|46.52 ya|46.80 *tambaku|47.14 kha|47.44 sakte|47.94 hain.|48.20 Agar|48.36 aapne|48.56 *gutkha|49.00 ya|49.28 *tambaku|49.60 ya|49.78 *supari|50.06 khaya,|50.56 toh|50.62 jaise|50.84 natural|51.18 daant|51.46 *toot|51.64 jata|51.86 hai,|52.10 waise|52.28 *cap|52.50 bhi|52.68 *toot|52.86 jata|53.12 hai.|53.42 Toh|53.48 isliye|53.60 *warranty|54.14 hum|54.40 dete|54.74 hain|55.08 ek|55.16 *normal|55.50 khane|56.04 jo|56.38 aap|56.54 khate|56.82 ho|57.02 uske|57.24 liye.|57.88 Aap|58.14 *normal|58.40 khana-peena|59.06 kha|59.30 sakte|59.54 ho,|59.74 na|59.88 ki|60.02 *gutkha,|60.38 *paan,|60.64 *tambaku|61.10 ya|61.36 *supari|61.72 kha|61.95 sakte|62.20 ho.`
@@ -122,7 +122,7 @@ const SEG=[
   chips:[{t:30.48,i:'no',x:'✕',s:'Food stuck'},{t:31.38,i:'ok',x:'✓',s:'Keep it clean'}]},
  {t0:34.84,t1:38.26,lay:'side',n:'3',step:'Maintenance',head:'Food on<br>both sides?<br><em>Floss</em> it',media:{v:'b43',st:29.6},
   chips:[{t:37.64,i:'ok',x:'✓',s:'Clean daily'}]},
- {t0:38.26,t1:42.2,lay:'center',n:'3',step:'Can\'t clean it?',head:'Ask your <em>dentist</em> how',media:{v:'b49',st:31.0,wide:1},
+ {t0:38.26,t1:42.2,lay:'side',n:'3',step:'Can\'t clean it?',head:'Ask your<br><em>dentist</em><br>how',media:{v:'b66',st:34.6},
   chips:[{t:39.58,i:'ok',x:'✓',s:'Consult a dentist'}]},
  {t0:48.2,t1:53.42,lay:'center',n:'!',step:'Avoid this',head:'Hard habits <em>break</em> caps',media:{v:'b47',st:47.4,wide:1},
   chips:[{t:50.06,i:'no',x:'✕',s:'Gutkha / supari'},{t:52.68,i:'no',x:'✕',s:'Cap breaks'}]},
@@ -178,7 +178,7 @@ async function renderAt(t){
   if(fbm){const k=Math.min(eo((t-fbm.t0)/.3),1-eo((t-fbm.t1)/.25));$('fb').style.opacity=k;
     $('fbimg').style.transform=`scale(${1.12-0.12*eo((t-fbm.t0)/.5)+0.03*clamp((t-fbm.t0)/4)})`;
     const fsrc=vidFrame(fbm.v,(fbm.off||0)+Math.max(0,t-fbm.st)*fbm.rate);waits.push(setImg($('fbimg'),fsrc));
-    const wide=fbm.v!=='b43';$('fb').className=wide?'wide':'';if(wide)waits.push(setImg($('fbbg'),fsrc));
+    const wide=false;$('fb').className=wide?'wide':'';if(wide)waits.push(setImg($('fbbg'),fsrc));
     const c=$('fbchip');$('fbtxt').textContent=fbm.chip||'';const ic=c.querySelector('.ic');ic.className='ic '+(fbm.ic||'ok');ic.textContent=fbm.ix||'✓';if(!fbm.chip){c.style.opacity=0}else{const ck=back((t-fbm.ct)/.35);c.style.opacity=Math.min(clamp(eo((t-fbm.ct)/.2)),1-eo((t-fbm.t1)/.2));
     c.style.transform=`translateX(-50%) scale(${.8+.2*ck}) translateY(${(1-ck)*-20}px)`;}
   } else {$('fb').style.opacity=0;$('fbchip').style.opacity=0}
