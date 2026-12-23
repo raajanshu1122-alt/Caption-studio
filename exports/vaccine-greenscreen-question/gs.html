@@ -1,0 +1,31 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Gilroy;src:url(fonts/Gilroy-ExtraBold.otf)}
+@font-face{font-family:Play;src:url(fonts/PlayfairDisplay-Italic.ttf);font-style:italic;font-weight:400 900}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#00FF00;font-family:Gilroy}
+#box{position:absolute;left:50%;top:50%;width:990px;padding:52px 50px 56px 66px;background:#F4F2EC;border-radius:40px;border:5px solid #0B1D17;transform-origin:50% 50%}
+#bar{position:absolute;left:0;top:44px;bottom:44px;width:12px;border-radius:0 10px 10px 0;background:#0B1D17}
+#q{position:absolute;right:-26px;top:-30px;width:92px;height:92px;border-radius:50%;background:#0B1D17;color:#F4F2EC;font-size:58px;display:flex;align-items:center;justify-content:center;border:5px solid #F4F2EC}
+#txt{font-size:66px;line-height:1.28;color:#0B1D17}
+#txt span{display:inline-block;margin-right:17px}
+#txt em{font-family:Play;font-style:italic;font-weight:600;font-size:1.08em;color:#0F3D36}
+</style></head><body>
+<div id="box"><div id="bar"></div><div id="q">?</div><div id="txt"></div></div>
+<script>
+const T0=53.1, OUT=56.0;
+const W=[[53.32,'vaccine'],[53.68,'jo'],[53.88,'hai,'],[54.38,'woh'],[54.64,'*samay'],[54.70,'*se'],[54.74,'*pehle'],[55.00,'dilwa'],[55.32,'sakte']];
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));const eo=x=>1-Math.pow(1-clamp(x),3);const ei=x=>Math.pow(clamp(x),3);
+const back=x=>{x=clamp(x);const c=1.6;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const txt=document.getElementById('txt');
+txt.innerHTML=W.map(([t,w],i)=>(i==4?'<br>':'')+(w[0]=='*'?`<span><em>${w.slice(1)}</em></span>`:`<span>${w}</span>`)).join('');
+const sp=[...txt.querySelectorAll('span')];
+async function renderAt(t){t+=T0;
+  const box=document.getElementById('box');
+  const k=back((t-T0)/.4), o=ei((t-OUT)/.3);
+  box.style.opacity=(t<T0+0.001||o>=0.999)?0:1;
+  box.style.transform=`translate(-50%,-50%) scale(${k*(1-o)})`;
+  sp.forEach((s,i)=>{const d=t-W[i][0]+0.04;const wk=back(d/.3);s.style.opacity=clamp(eo(d/.15));s.style.transform=`translateY(${(1-wk)*22}px) scale(${.85+.15*wk})`});
+  const q=document.getElementById('q');const qk=back((t-T0-.2)/.4);q.style.transform=`scale(${qk}) rotate(${(1-clamp((t-T0-.2)/.4))*-40}deg)`;
+}
+document.fonts.ready.then(()=>{window.READY=true});
+</script></body></html>
