@@ -1,0 +1,52 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Gilroy;src:url(fonts/Gilroy-ExtraBold.otf)}
+@font-face{font-family:Cool;src:url(fonts/Coolvetica.otf)}
+@font-face{font-family:Play;src:url(fonts/PlayfairDisplay-Italic.ttf);font-style:italic;font-weight:400 900}
+:root{--ink:#0B1D17;--deep:#0F3D36;--teal:#0F6B5B;--green:#1CA88A;--mint:#7FE0C7;--ice:#CFF5EA;--cream:#F4F2EC}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--cream);font-family:Gilroy}
+#bg{position:absolute;inset:-60px;background:
+ radial-gradient(760px 560px at 100% 0%,rgba(127,224,199,.45),transparent 70%),
+ radial-gradient(700px 600px at 0% 100%,rgba(207,245,234,.9),transparent 70%),
+ radial-gradient(rgba(15,107,91,.13) 2px,transparent 2.4px);background-size:auto,auto,34px 34px}
+.cd{position:absolute;left:90px;width:900px;height:640px;border-radius:44px}
+.ghost{position:absolute;inset:0;border-radius:44px;border:4px dashed rgba(15,107,91,.35);background:rgba(255,255,255,.45);display:flex;align-items:center;justify-content:center}
+.ghost span{font-family:Cool;font-size:260px;color:rgba(15,107,91,.16)}
+.full{position:absolute;inset:0;border-radius:44px;background:#fff;border:4px solid rgba(15,107,91,.14);text-align:center;padding-top:44px;overflow:hidden}
+.vir{width:300px;height:300px;fill:none;stroke-width:8;stroke-linecap:round}
+.full .a{font-size:74px;color:var(--ink);margin-top:26px;line-height:1}
+.full .b{font-family:Play;font-style:italic;font-weight:500;font-size:46px;color:var(--teal);margin-top:16px}
+.full.d .b{color:#B5473F}
+.num{position:absolute;top:30px;right:40px;font-family:Cool;font-size:88px;color:rgba(15,107,91,.2)}
+.sweep{position:absolute;top:0;bottom:0;width:320px;background:linear-gradient(90deg,transparent,rgba(127,224,199,.45),transparent);transform:skewX(-18deg)}
+#vs{position:absolute;left:470px;top:880px;width:140px;height:140px;border-radius:50%;background:var(--green);color:#fff;font-family:Cool;font-size:76px;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 12px var(--cream),0 18px 40px rgba(15,61,54,.25);opacity:0;z-index:5}
+</style></head><body>
+<div id="bg"></div>
+<div class="cd" id="c0" style="top:230px"><div class="ghost"><span>01</span></div><div class="full l"><svg class="vir live" viewBox="0 0 300 300"><g class="rot"><circle cx="150" cy="150" r="70" stroke="#1CA88A" fill="#CFF5EA"/><path d="M220.0 150.0L258.0 150.0" stroke="#1CA88A"/><circle cx="270.0" cy="150.0" r="11" stroke="#1CA88A" fill="#CFF5EA"/><path d="M199.5 199.5L226.4 226.4" stroke="#1CA88A"/><circle cx="234.9" cy="234.9" r="11" stroke="#1CA88A" fill="#CFF5EA"/><path d="M150.0 220.0L150.0 258.0" stroke="#1CA88A"/><circle cx="150.0" cy="270.0" r="11" stroke="#1CA88A" fill="#CFF5EA"/><path d="M100.5 199.5L73.6 226.4" stroke="#1CA88A"/><circle cx="65.1" cy="234.9" r="11" stroke="#1CA88A" fill="#CFF5EA"/><path d="M80.0 150.0L42.0 150.0" stroke="#1CA88A"/><circle cx="30.0" cy="150.0" r="11" stroke="#1CA88A" fill="#CFF5EA"/><path d="M100.5 100.5L73.6 73.6" stroke="#1CA88A"/><circle cx="65.1" cy="65.1" r="11" stroke="#1CA88A" fill="#CFF5EA"/><path d="M150.0 80.0L150.0 42.0" stroke="#1CA88A"/><circle cx="150.0" cy="30.0" r="11" stroke="#1CA88A" fill="#CFF5EA"/><path d="M199.5 100.5L226.4 73.6" stroke="#1CA88A"/><circle cx="234.9" cy="65.1" r="11" stroke="#1CA88A" fill="#CFF5EA"/><circle cx="128" cy="135" r="13" stroke="#1CA88A" fill="#fff"/><circle cx="172" cy="168" r="17" stroke="#1CA88A" fill="#fff"/></g></svg><div class="a">Live attenuated</div><div class="b">Weakened live germ</div><div class="num">01</div><div class="sweep"></div></div></div>
+<div class="cd" id="c1" style="top:1050px"><div class="ghost"><span>02</span></div><div class="full d"><svg class="vir dead" viewBox="0 0 300 300"><g><circle cx="150" cy="150" r="70" stroke="#8FA9A2" fill="#EEF1EF"/><path d="M220.0 150.0L258.0 150.0" stroke="#8FA9A2"/><circle cx="270.0" cy="150.0" r="11" stroke="#8FA9A2" fill="#EEF1EF"/><path d="M199.5 199.5L226.4 226.4" stroke="#8FA9A2"/><circle cx="234.9" cy="234.9" r="11" stroke="#8FA9A2" fill="#EEF1EF"/><path d="M150.0 220.0L150.0 258.0" stroke="#8FA9A2"/><circle cx="150.0" cy="270.0" r="11" stroke="#8FA9A2" fill="#EEF1EF"/><path d="M100.5 199.5L73.6 226.4" stroke="#8FA9A2"/><circle cx="65.1" cy="234.9" r="11" stroke="#8FA9A2" fill="#EEF1EF"/><path d="M80.0 150.0L42.0 150.0" stroke="#8FA9A2"/><circle cx="30.0" cy="150.0" r="11" stroke="#8FA9A2" fill="#EEF1EF"/><path d="M100.5 100.5L73.6 73.6" stroke="#8FA9A2"/><circle cx="65.1" cy="65.1" r="11" stroke="#8FA9A2" fill="#EEF1EF"/><path d="M150.0 80.0L150.0 42.0" stroke="#8FA9A2"/><circle cx="150.0" cy="30.0" r="11" stroke="#8FA9A2" fill="#EEF1EF"/><path d="M199.5 100.5L226.4 73.6" stroke="#8FA9A2"/><circle cx="234.9" cy="65.1" r="11" stroke="#8FA9A2" fill="#EEF1EF"/></g><path class="x1" d="M112 112L188 188" stroke="#E5534B" stroke-width="14" pathLength="1"/><path class="x2" d="M188 112L112 188" stroke="#E5534B" stroke-width="14" pathLength="1"/></svg><div class="a">Inactivated</div><div class="b">Killed germ</div><div class="num">02</div><div class="sweep"></div></div></div>
+<div id="vs">VS</div>
+<script>
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));const eo=x=>1-Math.pow(1-clamp(x),3);
+const back=x=>{x=clamp(x);const c=1.6;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const $=id=>document.getElementById(id);
+const GH=[0.72,0.86], FILL=[2.30,3.80], VS=3.98;   // clip-local times (clip starts at 33.2 in the raw)
+async function renderAt(t){
+  $('bg').style.transform=`translateY(${-t*5}px)`;
+  [0,1].forEach(i=>{const c=$('c'+i),g=c.querySelector('.ghost'),f=c.querySelector('.full');
+    const gk=back((t-GH[i])/.5);c.style.opacity=clamp(eo((t-GH[i])/.25));c.style.transform=`translateX(${(1-gk)*(i?140:-140)}px) scale(${.88+.12*gk})`;
+    const ft=t-FILL[i],fk=back(ft/.5);
+    f.style.opacity=clamp(eo(ft/.2));g.style.opacity=1-clamp(eo(ft/.2));
+    f.style.transform=`scale(${.9+.1*fk})`;
+    const hot=ft<0?0:(i==0&&t>=FILL[1])?Math.max(0,1-(t-FILL[1])/.4):1;
+    f.style.borderColor=`rgba(${hot>.01?'28,168,138':'15,107,91'},${.14+.86*hot})`;
+    f.style.boxShadow=`0 ${16+10*hot}px ${36+24*hot}px rgba(15,61,54,${.1+.08*hot}),0 0 0 ${8*hot}px rgba(127,224,199,${.35*hot})`;
+    f.querySelector('.num').style.color=`rgba(${hot>.5?'28,168,138':'15,107,91'},${.2+.6*hot})`;
+    const v=f.querySelector('.vir');v.style.transform=`scale(${.6+.4*back((ft-.08)/.55)})`;
+    if(i==0){f.querySelector('.rot').style.transform=`rotate(${Math.max(0,ft)*22}deg)`;f.querySelector('.rot').style.transformOrigin='150px 150px'}
+    else{[['.x1',.35],['.x2',.55]].forEach(([s,d])=>{const p=f.querySelector(s);p.style.strokeDasharray=1;p.style.strokeDashoffset=1-clamp(eo((ft-d)/.25))})}
+    const sw=f.querySelector('.sweep');sw.style.left=(-360+1400*clamp((ft-.15)/.65))+'px';sw.style.opacity=ft>.15&&ft<.85?1:0;
+  });
+  const vk=back((t-VS)/.4);$('vs').style.opacity=clamp(eo((t-VS)/.2));$('vs').style.transform=`scale(${.4+.6*vk}) rotate(${(1-clamp((t-VS)/.4))*-30}deg)`;
+}
+document.fonts.ready.then(()=>{window.READY=true});
+</script></body></html>
