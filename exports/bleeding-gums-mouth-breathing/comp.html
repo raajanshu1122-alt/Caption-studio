@@ -86,7 +86,7 @@ em{font-family:Play;font-style:italic;font-weight:500;color:var(--mint);letter-s
 .pchips .chip{position:relative}
 #clinic{position:absolute;inset:0;overflow:hidden;opacity:0}
 #clinic .cb{position:absolute;left:-60px;top:-60px;width:1200px;height:2040px;object-fit:cover;filter:blur(36px) brightness(.6)}
-#clinic .cf{position:absolute;left:0;top:0;width:1080px;height:1623px;transform-origin:50% 35%}
+#clinic .cf{position:absolute;left:0;top:0;width:1080px;height:1456px;transform-origin:50% 35%}
 #clinic:after{content:"";position:absolute;left:0;right:0;bottom:0;height:640px;background:linear-gradient(transparent,rgba(11,29,23,.55))}
 </style></head>
 <body><div id="stage">
@@ -290,6 +290,7 @@ async function renderAt(t){
     if(M.m==='split'||(sp>0.5)){pill.className='split';cap.style.top=(SEAM-48+py)+'px'}
     else if(M.m==='fb'){pill.className='split';cap.style.top='1380px'}
     else if(M.m==='pop'){pill.className='split';cap.style.top='1290px'}
+    else if(t>=41.82){pill.className='split';cap.style.top='1440px'}
     else {pill.className='intro';cap.style.top='1600px'}
   }
   await Promise.all(waits.filter(Boolean));
