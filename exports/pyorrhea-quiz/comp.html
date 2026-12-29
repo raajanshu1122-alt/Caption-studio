@@ -1,0 +1,117 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Gilroy;src:url(fonts/Gilroy-ExtraBold.otf)}
+@font-face{font-family:Cool;src:url(fonts/Coolvetica.otf)}
+@font-face{font-family:Play;src:url(fonts/PlayfairDisplay-Italic.ttf);font-style:italic;font-weight:400 900}
+:root{--ink:#0B1D17;--deep:#0F3D36;--teal:#0F6B5B;--green:#1CA88A;--mint:#7FE0C7;--ice:#CFF5EA;--cream:#F4F2EC;--gold:#E9C46A;--amber:#F39C2C;--win:#22C55E}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#000;font-family:Gilroy}
+#spk{position:absolute;left:0;top:70px;width:1080px;height:1924px;object-fit:cover}
+#shade{position:absolute;left:0;right:0;top:0;height:820px;background:linear-gradient(180deg,rgba(4,14,20,.92) 0%,rgba(4,14,20,.78) 55%,rgba(4,14,20,0) 100%)}
+#shadeB{position:absolute;left:0;right:0;bottom:0;height:620px;background:linear-gradient(0deg,rgba(4,14,20,.85),rgba(4,14,20,0));opacity:0}
+#quiz{position:absolute;left:0;top:0;width:1080px;height:800px}
+.badge{position:absolute;top:96px;left:50%;transform:translateX(-50%);display:flex;gap:14px;align-items:center;font-family:Cool;font-size:34px;letter-spacing:2px;color:var(--gold);white-space:nowrap}
+.badge span{color:#fff;background:linear-gradient(180deg,#1b6b5c,#0F3D36);border:2px solid var(--gold);border-radius:30px;padding:6px 22px;font-family:Gilroy;font-size:28px;letter-spacing:1px}
+.line{position:absolute;left:0;right:0;height:4px;background:linear-gradient(90deg,transparent,var(--gold) 12%,var(--gold) 88%,transparent);transform-origin:50% 50%}
+.hex{position:absolute;display:flex;align-items:center;color:#fff}
+.hex .bd{position:absolute;inset:0;clip-path:polygon(34px 0,calc(100% - 34px) 0,100% 50%,calc(100% - 34px) 100%,34px 100%,0 50%);background:var(--gold)}
+.hex .bg{position:absolute;inset:4px;clip-path:polygon(32px 0,calc(100% - 32px) 0,100% 50%,calc(100% - 32px) 100%,32px 100%,0 50%);background:linear-gradient(180deg,#155e52 0%,#0B2A26 48%,#06181a 52%,#0F3D36 100%)}
+.hex .tx{position:relative;z-index:2;width:100%}
+.q{left:40px;width:1000px;top:170px;height:168px}
+.q .tx{padding:0 70px;text-align:center;font-size:42px;line-height:1.2}
+.o{height:92px;width:500px}
+.o .tx{padding:0 30px 0 44px;font-size:32px;white-space:nowrap;display:flex;align-items:center;gap:12px}
+.o .tx b{color:var(--gold);font-size:32px}
+.o .tk{position:absolute;right:-6px;top:50%;width:52px;height:52px;margin-top:-26px;border-radius:50%;background:#fff;color:var(--win);font-size:36px;display:flex;align-items:center;justify-content:center;z-index:3;opacity:0}
+.o.lock .bg{background:linear-gradient(180deg,#f7b955 0%,#e08a1e 48%,#c8730f 52%,#f0a238 100%)}
+.o.lock .tx b{color:#3a2000}
+.o.win .bg{background:linear-gradient(180deg,#4ee08a 0%,#1fae55 48%,#16903f 52%,#2fcf6c 100%)}
+.o.win .bd{background:#eaffef}
+.o.win .tx b{color:#063b1b}
+#cmt{position:absolute;left:70px;right:70px;top:1500px;opacity:0}
+#cmt .box{background:var(--cream);border-radius:34px;padding:26px 34px;display:flex;align-items:center;gap:24px;box-shadow:0 30px 70px rgba(0,0,0,.5);border:4px solid var(--gold)}
+#cmt .ic{flex:none;width:96px;height:96px;border-radius:26px;background:linear-gradient(180deg,#1CA88A,#0F6B5B);display:flex;align-items:center;justify-content:center}
+#cmt .t1{font-size:44px;color:var(--ink);line-height:1.1}
+#cmt .t1 em{font-family:Play;font-style:italic;font-weight:900;color:var(--teal)}
+#cmt .t2{font-size:30px;color:#476b62;margin-top:6px}
+#cmt .abcd{display:flex;gap:14px;justify-content:center;margin-top:22px}
+#cmt .abcd div{width:74px;height:74px;border-radius:50%;background:#0B2A26;border:3px solid var(--gold);color:var(--gold);font-size:36px;display:flex;align-items:center;justify-content:center}
+#brand{position:absolute;left:0;right:0;top:1820px;text-align:center;font-family:Cool;font-size:32px;letter-spacing:3px;color:var(--mint);opacity:0}
+#flash{position:absolute;inset:0;background:radial-gradient(circle at 50% 22%,rgba(80,255,150,.35),transparent 60%);opacity:0;pointer-events:none}
+</style></head><body>
+<img id="spk">
+<div id="shade"></div><div id="shadeB"></div>
+<div id="flash"></div>
+<div id="quiz"></div>
+<div id="cmt"><div class="box"><div class="ic"><svg width="58" height="58" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 10.5h7M8.5 14h4.5"/></svg></div>
+<div><div class="t1">Apna jawab <em>comment</em> mein batayein!</div><div class="t2">Yeh sawaal aapke liye hai &#128071;</div></div></div>
+<div class="abcd"><div>A</div><div>B</div><div>C</div><div>D</div></div></div>
+<div id="brand">HI-TECH DENTAL CARE</div>
+<script>
+const FPS=30,NSPK=687,END=22.97;
+const QS=[
+ {t0:0,t1:4.7,ta:4.06,a:1,q:'Brushing ke waqt gums se blood aana kis baat ka sign ho sakta hai?',o:['Healthy gums','Gum inflammation','Strong teeth','Normal process']},
+ {t0:4.7,t1:8.24,ta:7.66,a:0,q:'Kya Pyorrhea bina pain ke bhi ho sakta hai?',o:['Yes','No']},
+ {t0:8.24,t1:12.28,ta:11.42,a:1,q:'Pyorrhea mainly kis part ko affect karta hai?',o:['Tongue','Gums aur supporting tissues','Lips','Cheeks']},
+ {t0:12.28,t1:16.3,ta:15.6,a:1,q:'Pyorrhea ka proper diagnosis kaun kar sakta hai?',o:['Home remedies','Dentist','Pharmacist','Self-check']},
+ {t0:16.3,t1:99,ta:null,a:-1,q:'Pyorrhea ka treatment kis par depend karta hai?',o:['Age only','Disease ki severity','Tooth colour','Water intake']},
+];
+const CMT=19.34;
+const $=id=>document.getElementById(id);
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const eo=x=>{x=clamp(x);return 1-Math.pow(1-x,3)};
+const back=x=>{x=clamp(x);const c=1.6;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const pad=n=>String(n).padStart(5,'0');
+function setImg(img,src){if(img.getAttribute('src')!==src){img.setAttribute('src',src);return img.decode().catch(()=>{})}return null}
+const L='ABCD';
+const quiz=$('quiz');
+QS.forEach((Q,qi)=>{const g=document.createElement('div');g.style.cssText='position:absolute;inset:0;opacity:0';
+  let h=`<div class="badge">PYORRHEA QUIZ <span>Q${qi+1} / 5</span></div>`;
+  h+=`<div class="line" style="top:252px"></div><div class="hex q"><div class="bd"></div><div class="bg"></div><div class="tx">${Q.q}</div></div>`;
+  const n=Q.o.length;const rows=n===2?[[0,1]]:[[0,1],[2,3]];
+  rows.forEach((r,ri)=>{const top=380+ri*112;h+=`<div class="line" style="top:${top+44}px"></div>`;
+    r.forEach((oi,ci)=>{h+=`<div class="hex o" style="left:${30+ci*520}px;top:${top}px"><div class="bd"></div><div class="bg"></div><div class="tx"><b>${L[oi]}:</b><span>${Q.o[oi]}</span></div><div class="tk">&#10004;</div></div>`})});
+  g.innerHTML=h;quiz.appendChild(g);Q.g=g;
+});
+async function fitText(){await document.fonts.ready;
+  document.querySelectorAll('.o .tx span').forEach(s=>{let f=32;s.style.fontSize=f+'px';while(s.offsetWidth>350&&f>25){f--;s.style.fontSize=f+'px'}});
+  document.querySelectorAll('.q .tx').forEach(s=>{let f=42;s.style.fontSize=f+'px';while(s.offsetHeight>140&&f>30){f--;s.style.fontSize=f+'px'}});}
+async function renderAt(t){const waits=[];
+  const fr=Math.min(NSPK,Math.floor(t*FPS)+1);waits.push(setImg($('spk'),`spk/${pad(fr)}.jpg`));
+  let fl=0;
+  QS.forEach((Q,qi)=>{const g=Q.g;const din=t-Q.t0;const dout=t-(Q.t1-0.22);
+    if(t<Q.t0-0.01||t>Q.t1+0.3){g.style.opacity=0;return}
+    g.style.opacity=qi===0?1:clamp(eo(din/.15));
+    const outk=t>Q.t1-0.22&&Q.t1<90?eo(dout/.28):0;
+    g.style.transform=`translateY(${-outk*40}px)`;g.style.opacity=Math.min(+g.style.opacity,1-outk);
+    const st=qi===0?0.0:0;
+    g.querySelectorAll('.line').forEach((ln,li)=>{ln.style.transform=`scaleX(${eo((din-st-.05*li)/.45)})`});
+    const qq=g.querySelector('.q');const qk=back((din-st)/.45);qq.style.transform=`scaleX(${.2+.8*clamp(qk,0,1.2)}) `;qq.style.opacity=clamp(eo((din-st)/.18));
+    qq.querySelector('.tx').style.opacity=clamp((din-st-.2)/.2);
+    const bd=g.querySelector('.badge');bd.style.opacity=clamp(eo((din-st)/.3));
+    const os=g.querySelectorAll('.o');
+    os.forEach((o,oi)=>{const d=din-st-.25-.11*oi;const k=back(d/.4);o.style.opacity=clamp(eo(d/.2));
+      let sc=.6+.4*k;
+      o.classList.remove('lock','win');const tk=o.querySelector('.tk');tk.style.opacity=0;
+      if(Q.ta!=null){const da=t-Q.ta;
+        if(oi===Q.a&&da>=0){
+          if(da<0.4){o.classList.add('lock');sc*=1+.05*Math.sin(clamp(da/.4)*Math.PI)}
+          else{const dw=da-0.4;const blink=dw<0.9?(Math.floor(dw/0.15)%2===0):true;o.classList.add(blink?'win':'lock');
+            const tkk=back(dw/.35);tk.style.opacity=clamp(eo(dw/.15));tk.style.transform=`scale(${tkk}) rotate(${(1-clamp(tkk))*-90}deg)`;
+            sc*=1+.07*Math.exp(-dw*4)*Math.sin(dw*18);fl=Math.max(fl,Math.exp(-dw*2.5)*(dw>=0?1:0))}
+        } else if(da>=0.4){o.style.opacity=Math.min(+o.style.opacity,1-.45*eo((da-.4)/.3))}
+      } else { // final question: gentle pulse waiting
+        const d2=t-CMT;if(d2>0){const ph=(d2*1.6+oi*.25)%1;sc*=1+.025*Math.sin(ph*Math.PI*2)}
+      }
+      o.style.transform=`scale(${sc})`;});
+  });
+  $('flash').style.opacity=fl*.9;
+  // comment box
+  const dc=t-CMT;const ck=back(dc/.5);const cm=$('cmt');cm.style.opacity=clamp(eo(dc/.2));cm.style.transform=`translateY(${(1-ck)*120}px) scale(${.85+.15*clamp(ck,0,1.1)})`;
+  cm.querySelectorAll('.abcd div').forEach((c,i)=>{const d=dc-.45-.12*i;const k=back(d/.35);c.style.opacity=clamp(eo(d/.15));c.style.transform=`scale(${k})`;
+    if(d>0.6){const ph=((t*2)-i*.25)%2;c.style.background=(ph>0&&ph<.5)?'#1fae55':'#0B2A26';c.style.color=(ph>0&&ph<.5)?'#fff':'var(--gold)'}else{c.style.background='#0B2A26';c.style.color='var(--gold)'}});
+  $('shadeB').style.opacity=clamp(eo(dc/.4));
+  $('brand').style.opacity=clamp(eo((dc-.8)/.4));
+  await Promise.all(waits.filter(Boolean));
+}
+fitText().then(()=>renderAt(0)).then(()=>{window.READY=true});
+</script></body></html>
